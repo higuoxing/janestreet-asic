@@ -1,7 +1,5 @@
 .PHONY: board-rtl bitstream flash clean
 
-BOARD_RTL_FILE := uart_tx_27mhz.v
-BOARD_GENERATOR_ARG := tangnano20k
 BOARD_TOP := tangnano20k_top
 BOARD_DEVICE := GW2AR-LV18QN88C8/I7
 BOARD_YOSYS_FAMILY := gw2a
@@ -12,14 +10,10 @@ BOARD_LOADER_NAME := tangnano20k
 
 ROOT := ../..
 BUILD := build
-RTL := $(BOARD_RTL_FILE)
+RTL := $(ROOT)/rtl/uart_tx.v
 BITSTREAM := $(BUILD)/$(BOARD_LOADER_NAME).fs
 
 board-rtl: $(RTL)
-
-$(RTL): $(ROOT)/lib/uart_tx.ml $(ROOT)/bin/generate.ml Makefile
-	cd $(ROOT) && dune exec bin/generate.exe -- $(BOARD_GENERATOR_ARG) > boards/$(BOARD_LOADER_NAME)/$@.tmp
-	mv $@.tmp $@
 
 $(BUILD)/synth.json: top.v $(RTL) Makefile
 	mkdir -p $(BUILD)
@@ -37,5 +31,4 @@ flash: bitstream
 	openFPGALoader -b $(BOARD_LOADER_NAME) $(BITSTREAM)
 
 clean:
-	rm -f $(RTL) $(RTL).tmp
 	rm -rf $(BUILD)

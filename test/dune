@@ -1,3 +1,0 @@
-(test
- (name test_uart)
- (libraries hardcaml protocol_emulator))

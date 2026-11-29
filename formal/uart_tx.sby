@@ -1,0 +1,38 @@
+[tasks]
+prove1
+prove2
+prove3
+prove16
+prove27
+cover16
+
+[options]
+prove1: mode prove
+prove2: mode prove
+prove3: mode prove
+prove16: mode prove
+prove27: mode prove
+cover16: mode cover
+cover16: depth 170
+
+[engines]
+prove1: abc pdr
+prove2: abc pdr
+prove3: abc pdr
+prove16: abc pdr
+prove27: abc pdr
+cover16: smtbmc yices
+
+[script]
+read -formal uart_tx.v uart_tx_formal.v
+prove1: chparam -set CLOCKS_PER_BIT 1 uart_tx_formal
+prove2: chparam -set CLOCKS_PER_BIT 2 uart_tx_formal
+prove3: chparam -set CLOCKS_PER_BIT 3 uart_tx_formal
+prove16: chparam -set CLOCKS_PER_BIT 16 uart_tx_formal
+prove27: chparam -set CLOCKS_PER_BIT 27 uart_tx_formal
+cover16: chparam -set CLOCKS_PER_BIT 16 uart_tx_formal
+prep -top uart_tx_formal
+
+[files]
+../rtl/uart_tx.v
+uart_tx_formal.v

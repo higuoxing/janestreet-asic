@@ -106,7 +106,9 @@ module tangnano20k_top (
     end
   end
 
-  uart_tx_27mhz transmitter (
+  uart_tx #(
+      .CLOCKS_PER_BIT(27)
+  ) transmitter (
       .clk(clk),
       .rst_n(rst_n),
       .start(uart_start),

@@ -1,6 +1,5 @@
-_build/
 *.tmp
 boards/tangnano20k/build/
-boards/tangnano20k/uart_tx_27mhz.v
-boards/tinytapeout/uart_tx.v
+tb/build/
+formal/build/
 *.vcd

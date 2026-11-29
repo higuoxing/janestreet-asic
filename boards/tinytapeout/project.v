@@ -1,4 +1,4 @@
-// Tiny Tapeout CMOS5L top level. uart_tx.v is generated from lib/uart_tx.ml.
+// Tiny Tapeout CMOS5L top level. uart_tx.v is copied from rtl/uart_tx.v.
 `default_nettype none
 module tt_um_protocol_emulator (
     input  wire [7:0] ui_in,
@@ -27,4 +27,3 @@ module tt_um_protocol_emulator (
   assign uio_oe  = 8'b0;
   wire _unused = &{ena, uio_in[7:1], 1'b0};
 endmodule
-`default_nettype wire

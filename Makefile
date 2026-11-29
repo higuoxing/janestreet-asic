@@ -1,16 +1,19 @@
-.PHONY: rtl board-rtl bitstream flash test fmt clean
+.PHONY: rtl board-rtl bitstream flash test formal fmt clean
 
 BOARD ?=
+RTL_SRCS := $(wildcard rtl/*.v boards/*/*.v tb/*.v formal/*.v)
 
 rtl:
 	$(MAKE) -C boards/tinytapeout rtl
 
 test:
-	dune runtest
+	$(MAKE) -C tb test
+
+formal:
+	$(MAKE) -C formal prove
 
 fmt:
-	dune fmt || dune fmt
-	verible-verilog-format --inplace boards/tinytapeout/project.v boards/tangnano20k/top.v
+	verible-verilog-format --inplace $(RTL_SRCS)
 	$(MAKE) -C boards/tinytapeout export
 
 board-rtl bitstream flash:
@@ -19,7 +22,7 @@ board-rtl bitstream flash:
 	$(MAKE) -C boards/$(BOARD) $@
 
 clean:
-	dune clean
-	rm -f src/uart_tx.v.tmp
+	$(MAKE) -C tb clean
+	$(MAKE) -C formal clean
 	$(MAKE) -C boards/tinytapeout clean
 	$(MAKE) -C boards/tangnano20k clean

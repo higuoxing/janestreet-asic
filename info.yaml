@@ -2,7 +2,7 @@ project:
   title: "Programmable protocol emulator (UART milestone)"
   author: "TODO: your name"
   discord: ""
-  description: "Hardcaml-based protocol emulator, beginning with UART transmission"
+  description: "Verilog protocol emulator, beginning with UART transmission"
   language: "Verilog"
   clock_hz: 16000000
   tiles: "8x4"
